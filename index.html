@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMVega · The open-source LLM gateway you run yourself</title>
+<meta name="description" content="One OpenAI-compatible API in front of 80+ model providers, with routing and fallbacks, virtual keys, budgets, guardrails, logs and a dashboard. A single Rust binary, Apache-2.0.">
+<link rel="canonical" href="https://llmvega.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="LLMVega · The open-source LLM gateway you run yourself">
+<meta property="og:description" content="One OpenAI-compatible API in front of 80+ model providers. Routing, keys, budgets, guardrails and a dashboard, in one Rust binary.">
+<meta property="og:url" content="https://llmvega.com/">
+<meta property="og:type" content="website">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0b0e15);
+  --panel: light-dark(#f5f6fb, #121724);
+  --ink: light-dark(#10131b, #e8ebf4);
+  --soft: light-dark(#596175, #9aa3b8);
+  --rule: light-dark(#e2e5ee, #222a3a);
+  --accent: light-dark(#3b4cca, #8b98ff);
+  --accent-ink: #ffffff;
+  --code: light-dark(#0f1420, #0a0d14);
+  --code-ink: #d9def0;
+  --good: light-dark(#127a4a, #5fd39b);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 3; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 18px; }
+.brand:hover { text-decoration: none; }
+.mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #3b4cca; color: #fff; font-size: 16px; }
+.top nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+.top nav a { color: var(--soft); }
+.top nav a.gh { color: var(--ink); font-weight: 600; }
+
+/* Hero */
+.hero { padding: 88px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.pill { display: inline-block; margin-bottom: 20px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 99px; color: var(--soft); font-size: 14px; }
+.pill b { color: var(--good); font-weight: 600; }
+h1 { margin: 0 0 20px; font-size: clamp(38px, 5.2vw, 60px); line-height: 1.04; letter-spacing: -.025em; }
+.lead { margin: 0 0 32px; color: var(--soft); font-size: 20px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 10px; font-weight: 600; font-size: 16px; }
+.btn:hover { text-decoration: none; }
+.btn.main { background: var(--accent); color: var(--accent-ink); }
+.btn.main:hover { filter: brightness(1.08); }
+.btn.alt { border: 1px solid var(--rule); color: var(--ink); }
+.btn.alt:hover { background: var(--panel); }
+
+.term { border-radius: 14px; background: var(--code); color: var(--code-ink); box-shadow: 0 24px 60px rgb(20 30 80 / .18); overflow: hidden; }
+.term .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid #1d2435; }
+.term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c3448; }
+.term pre { margin: 0; padding: 18px 20px 22px; overflow-x: auto; font-size: 14px; line-height: 1.7; }
+.c { color: #7d879e; } .k { color: #ff9e8e; } .s { color: #a5d6ff; } .f { color: #d2a8ff; } .hl { background: #2a3350; border-radius: 4px; padding: 1px 3px; }
+
+/* Numbers */
+.numbers { border-block: 1px solid var(--rule); background: var(--panel); }
+.numbers .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.num { padding: 30px 24px 26px 0; }
+.num b { display: block; font-size: 34px; letter-spacing: -.02em; line-height: 1.1; }
+.num span { color: var(--soft); font-size: 15px; }
+.numbers .wrap.fine { display: block; padding-bottom: 20px; color: var(--soft); font-size: 13.5px; }
+
+/* Sections */
+section { padding: 84px 0; }
+h2 { margin: 0 0 14px; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -.02em; }
+.sub { margin: 0 0 44px; color: var(--soft); font-size: 18px; max-width: 40em; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { padding: 24px; border: 1px solid var(--rule); border-radius: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; }
+.card p { margin: 0; color: var(--soft); font-size: 15.5px; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { position: relative; padding: 0 0 14px 28px; }
+.list li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.list li b { display: block; }
+.list li span { color: var(--soft); font-size: 15.5px; }
+
+.providers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.providers li { padding: 7px 14px; border: 1px solid var(--rule); border-radius: 99px; font-size: 15px; }
+.providers li.more { border-style: dashed; color: var(--soft); }
+
+.tabs { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.tabs [role="tablist"] { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); background: var(--panel); }
+.tabs button { padding: 12px 18px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--soft); font: inherit; font-size: 15px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs pre { margin: 0; padding: 20px 22px; overflow-x: auto; background: var(--code); color: var(--code-ink); font-size: 14px; line-height: 1.7; }
+.tabs p { margin: 0; padding: 14px 22px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 15px; }
+
+.honest { background: var(--panel); border-block: 1px solid var(--rule); }
+.end { text-align: center; }
+.end .cta { justify-content: center; }
+footer { padding: 36px 0 48px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+footer a { color: var(--soft); }
+footer .grow { margin-right: auto; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .numbers .wrap { grid-template-columns: 1fr 1fr; }
+  .top nav a:not(.gh) { display: none; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 56px 0 48px; }
+  section { padding: 60px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#deploy">Deploy</a>
+      <a href="https://docs.llmvega.com">Docs</a>
+      <a class="gh" href="https://github.com/llmvega/llmvega">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>v0.1.0</b> · open source, Apache-2.0</span>
+      <h1>One API for every model. Run it yourself.</h1>
+      <p class="lead">LLMVega is an LLM gateway: one OpenAI-compatible endpoint in front of 80+ model providers, with routing and fallbacks, keys for every team, budgets that hold, guardrails and a dashboard. One Rust binary, on your own servers.</p>
+      <div class="cta">
+        <a class="btn main" href="https://docs.llmvega.com/getting-started.html">Get started</a>
+        <a class="btn alt" href="https://github.com/llmvega/llmvega">View on GitHub</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Calling LLMVega with the OpenAI SDK">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre><span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    <span class="c"># your LLMVega, and a key it issued</span>
+    <span class="hl">base_url=<span class="s">"https://llm.example.com/v1"</span></span>,
+    api_key=<span class="s">"sk-team-…"</span>,
+)
+
+<span class="c"># Same code for every provider: the gateway routes,</span>
+<span class="c"># falls back, meters the cost and applies the budget.</span>
+reply = client.chat.completions.<span class="f">create</span>(
+    model=<span class="s">"claude-sonnet"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello"</span>}],
+)</pre>
+    </div>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="wrap">
+    <div class="num"><b>0.09 ms</b><span>added to a call, at the median</span></div>
+    <div class="num"><b>~25,000</b><span>requests a second from one process</span></div>
+    <div class="num"><b>13–36 MB</b><span>of memory while serving</span></div>
+    <div class="num"><b>80+</b><span>model providers</span></div>
+  </div>
+  <div class="wrap fine">Measured on an 8-core Apple M1 laptop against a mock provider, with 64 calls at once. <code>scripts/bench-overhead.sh</code> in the repository runs the same test.</div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything between your apps and the models</h2>
+    <p class="sub">Applications keep the SDK they already use and change one address. Everything else happens in the gateway, the same way for every provider.</p>
+    <div class="grid">
+      <div class="card"><h3>Routing and fallbacks</h3><p>Spread load by weight, latency, usage or price. Retries, cooldowns and circuit breakers; fall back to another model on errors, long prompts or content policy.</p></div>
+      <div class="card"><h3>Keys for every team</h3><p>Virtual keys, stored only as hashes, with model lists, expiry and rotation. Organizations, teams, projects and custom roles; sign-in with OpenID Connect.</p></div>
+      <div class="card"><h3>Spend that adds up</h3><p>Cost of every request from a reviewed price list, counted once across instances. Budgets and rate limits for keys, people, teams and providers.</p></div>
+      <div class="card"><h3>Guardrails</h3><p>Catch secrets, personal data, blocked words and tools on the way in and out, or call your own checks over a webhook. MCP tool calls included.</p></div>
+      <div class="card"><h3>Logs, metrics and alerts</h3><p>Request logs to OpenTelemetry, S3, Datadog, Langfuse and more; Prometheus metrics; alerts to email, Slack, Teams or Discord. An encrypted response cache.</p></div>
+      <div class="card"><h3>A dashboard and an SDK</h3><p>An admin dashboard for keys, budgets, models and logs; a Python SDK that also routes in-process; a command line for every admin operation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2>Your SDK, any provider</h2>
+      <p class="sub" style="margin-bottom:24px">LLMVega speaks the OpenAI API, Anthropic's Messages API and the Gemini API, so the official SDKs work unchanged, in front of any provider. Chat, the Responses API, embeddings, images, audio, batches, files, rerank, Realtime and an MCP gateway.</p>
+      <a href="https://docs.llmvega.com/providers.html">See every provider →</a>
+    </div>
+    <ul class="providers" aria-label="Some of the providers">
+      <li>OpenAI</li><li>Anthropic</li><li>Azure OpenAI</li><li>AWS Bedrock</li><li>Google Gemini</li><li>Vertex AI</li>
+      <li>Mistral</li><li>Cohere</li><li>Groq</li><li>DeepSeek</li><li>xAI</li><li>Together AI</li><li>Fireworks</li>
+      <li>Ollama</li><li>vLLM</li><li>Databricks</li><li>Snowflake</li><li>IBM watsonx</li><li>SageMaker</li>
+      <li>ElevenLabs</li><li>Deepgram</li><li>Stability AI</li><li class="more">and 60 more</li>
+    </ul>
+  </div>
+</section>
+
+<section id="deploy" style="padding-top:0">
+  <div class="wrap">
+    <h2>Deploy it your way</h2>
+    <p class="sub">One binary with PostgreSQL; add Redis to run several instances. Signed images, a Helm chart and Terraform modules come with each release.</p>
+    <div class="tabs">
+      <div role="tablist" aria-label="Ways to install">
+        <button role="tab" id="t-docker" aria-controls="p-docker" aria-selected="true">Docker</button>
+        <button role="tab" id="t-helm" aria-controls="p-helm" aria-selected="false" tabindex="-1">Kubernetes</button>
+        <button role="tab" id="t-bin" aria-controls="p-bin" aria-selected="false" tabindex="-1">Binary</button>
+        <button role="tab" id="t-py" aria-controls="p-py" aria-selected="false" tabindex="-1">Python SDK</button>
+      </div>
+      <div role="tabpanel" id="p-docker" aria-labelledby="t-docker">
+<pre><span class="c"># the gateway, the dashboard, PostgreSQL and Redis together</span>
+cd deploy/compose
+cp prod.env.example prod.env     <span class="c"># then fill it in</span>
+docker compose -f docker-compose.prod.yml --env-file prod.env up -d</pre>
+        <p>Or just the image: <code>docker pull ghcr.io/llmvega/llmvega:0.1.0</code>. The Compose files are in <a href="https://github.com/llmvega/llmvega/tree/main/deploy/compose">deploy/compose</a>.</p>
+      </div>
+      <div role="tabpanel" id="p-helm" aria-labelledby="t-helm" hidden>
+<pre>helm install llmvega oci://ghcr.io/llmvega/llmvega/charts/llmvega \
+  --version 0.1.0 --set secret.existingSecret=llmvega-keys</pre>
+        <p>Terraform modules for AWS and Google Cloud are in <a href="https://github.com/llmvega/llmvega/tree/main/deploy/terraform">deploy/terraform</a>.</p>
+      </div>
+      <div role="tabpanel" id="p-bin" aria-labelledby="t-bin" hidden>
+<pre><span class="c"># Linux, x86_64 and arm64, from the release page</span>
+llmvega setup init      <span class="c"># writes secrets and a starter llmvega.yaml</span>
+llmvega migrate
+llmvega serve</pre>
+        <p>Downloads, checksums and their signature are on the <a href="https://github.com/llmvega/llmvega/releases/latest">latest release</a>.</p>
+      </div>
+      <div role="tabpanel" id="p-py" aria-labelledby="t-py" hidden>
+<pre>pip install llmvega</pre>
+        <p>A typed client for the gateway and its management API, and a router that runs in your own process. Python 3.9 and later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="honest">
+  <div class="wrap split">
+    <div>
+      <h2>Built to be trusted</h2>
+      <p class="sub" style="margin-bottom:0">A gateway sees every prompt and holds every key. So the code is open, the releases are signed, and the limits of what has been tested are written down.</p>
+    </div>
+    <ul class="list">
+      <li><b>Tested against the official SDKs</b><span>OpenAI's, Anthropic's and Google's SDKs run against the binary in CI, alongside the Rust tests with PostgreSQL and Redis and browser tests of the dashboard.</span></li>
+      <li><b>Signed releases</b><span>Images, chart and checksums are signed with Sigstore; every image carries its software bill of materials.</span></li>
+      <li><b>Your data stays yours</b><span>Self-hosted, with tenant isolation in the database itself, keys stored only as hashes and an encrypted cache.</span></li>
+      <li><b>Honest about providers</b><span>OpenAI and Anthropic are verified against their live APIs; the others are tested against recorded responses, and the docs say which is which.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Put a gateway in front of your models today</h2>
+    <p class="sub" style="margin-inline:auto">From download to the first routed call in a few minutes.</p>
+    <div class="cta">
+      <a class="btn main" href="https://docs.llmvega.com/getting-started.html">Read the getting-started guide</a>
+      <a class="btn alt" href="https://github.com/llmvega/llmvega">Star it on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="grow">LLMVega · Apache-2.0</span>
+    <a href="https://docs.llmvega.com">Docs</a>
+    <a href="https://github.com/llmvega/llmvega">GitHub</a>
+    <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
+    <a href="https://github.com/llmvega/llmvega/security">Security</a>
+  </div>
+</footer>
+
+<script>
+// Install tabs: click or arrow keys.
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const select = (tab) => {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  }
+  tab.focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => select(t));
+  t.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+    if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+  });
+});
+</script>
+</body>
+</html>
