@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking an LLMVega release before you run it · LLMVega blog</title>
+<meta name="description" content="Every image, chart and binary in an LLMVega release is signed in CI with Sigstore. Here is how to verify each one in a few commands.">
+<link rel="canonical" href="https://llmvega.com/blog/verifying-a-release.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:title" content="Checking an LLMVega release before you run it · LLMVega blog">
+<meta property="og:description" content="Every image, chart and binary in an LLMVega release is signed in CI with Sigstore. Here is how to verify each one in a few commands.">
+<meta property="og:url" content="https://llmvega.com/blog/verifying-a-release.html">
+<meta property="og:type" content="article">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
+    <nav aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="https://docs.llmvega.com">Docs</a>
+      <a class="on" href="/blog/">Blog</a>
+      <a class="gh" href="https://github.com/llmvega/llmvega">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="post">
+<p class="meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-29">29 December 2026</time></p>
+<h1>Checking an LLMVega release before you run it</h1>
+<p class="dek">Every image, chart and binary in an LLMVega release is signed in CI with Sigstore. Here is how to verify each one in a few commands.</p>
+<p>A gateway holds your provider keys and sees every prompt, so it is fair to ask whether the image you pull is the one built from the public source. Every LLMVega release answers that with signatures you can check yourself, without trusting us or a key we hold.</p>
+
+<h2>How releases are signed</h2>
+<p>Releases are built by a GitHub Actions workflow from a tag in <a href="https://github.com/llmvega/llmvega">llmvega/llmvega</a>. The workflow signs what it builds with <a href="https://www.sigstore.dev">Sigstore</a>'s cosign, in keyless mode: instead of a long-lived signing key, each signature carries a short-lived certificate stating which repository's workflow made it, and the signature is recorded in a public transparency log.</p>
+<p>So verifying a release means asking one question: was this signed by a workflow in <code>github.com/llmvega/llmvega</code>? You need <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a> installed.</p>
+
+<h2>The Docker images</h2>
+<pre>cosign verify ghcr.io/llmvega/llmvega:0.1.0 \
+  --certificate-identity-regexp '^https://github.com/llmvega/llmvega/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</pre>
+<p>The same command with <code>ghcr.io/llmvega/llmvega-dashboard:0.1.0</code> checks the dashboard. Each image is built for linux/amd64 and linux/arm64 and carries a software bill of materials and build provenance, which you can read with Docker:</p>
+<pre>docker buildx imagetools inspect ghcr.io/llmvega/llmvega:0.1.0 --format '{{ json .SBOM }}'</pre>
+<p>In production, pin the digest that cosign printed rather than the tag, so the image cannot change under you.</p>
+
+<h2>The Helm chart</h2>
+<p>The chart is an OCI artifact, signed the same way:</p>
+<pre>cosign verify ghcr.io/llmvega/llmvega/charts/llmvega:0.1.0 \
+  --certificate-identity-regexp '^https://github.com/llmvega/llmvega/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</pre>
+
+<h2>The binaries</h2>
+<p>The release page has the Linux binaries, a <code>SHA256SUMS</code> file and its signature bundle, <code>SHA256SUMS.sigstore.json</code>. Check the signature on the sums, then check the files against the sums:</p>
+<pre>cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
+  --certificate-identity-regexp '^https://github.com/llmvega/llmvega/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+sha256sum --check --ignore-missing SHA256SUMS</pre>
+<p>The release also has <code>llmvega-0.1.0.spdx.json</code>, the bill of materials for the binaries.</p>
+
+<h2>The Python package</h2>
+<p>The <code>llmvega</code> package is published to PyPI by the same release workflow, through PyPI's trusted publishing: PyPI accepts it only from that workflow in that repository, and no upload token exists to leak. Pin the version, and use pip's hash checking in production:</p>
+<pre>pip install llmvega==0.1.0</pre>
+
+<div class="note"><p>If a check fails, do not run the artifact. Report it privately through <a href="https://github.com/llmvega/llmvega/security">the repository's security page</a>.</p></div>
+<p class="next">Next: <a href="/blog/moving-from-another-gateway.html">Moving to LLMVega from another gateway</a></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="grow">LLMVega · Apache-2.0</span>
+    <a href="/blog/">Blog</a>
+    <a href="https://docs.llmvega.com">Docs</a>
+    <a href="https://github.com/llmvega/llmvega">GitHub</a>
+    <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
+  </div>
+</footer>
+</body>
+</html>

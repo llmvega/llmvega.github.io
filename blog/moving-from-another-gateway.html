@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving to LLMVega from another gateway · LLMVega blog</title>
+<meta name="description" content="Already running a gateway with the common model_list configuration? One command converts the configuration, applications keep their SDKs, and old keys can keep working while you switch.">
+<link rel="canonical" href="https://llmvega.com/blog/moving-from-another-gateway.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:title" content="Moving to LLMVega from another gateway · LLMVega blog">
+<meta property="og:description" content="Already running a gateway with the common model_list configuration? One command converts the configuration, applications keep their SDKs, and old keys can keep working while you switch.">
+<meta property="og:url" content="https://llmvega.com/blog/moving-from-another-gateway.html">
+<meta property="og:type" content="article">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
+    <nav aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="https://docs.llmvega.com">Docs</a>
+      <a class="on" href="/blog/">Blog</a>
+      <a class="gh" href="https://github.com/llmvega/llmvega">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="post">
+<p class="meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-29">29 December 2026</time></p>
+<h1>Moving to LLMVega from another gateway</h1>
+<p class="dek">Already running a gateway with the common model_list configuration? One command converts the configuration, applications keep their SDKs, and old keys can keep working while you switch.</p>
+<p>Changing gateways sounds like a migration project. Most of it does not have to be: the configuration converts with one command, applications keep the SDK they use, and a small plugin keeps old keys working until every application has moved. This post walks through it; the <a href="https://docs.llmvega.com/migrating.html">migration guide</a> has every detail.</p>
+
+<h2>1. Convert the configuration</h2>
+<p>Set LLMVega up as in the <a href="https://docs.llmvega.com/getting-started.html">getting-started guide</a>, then convert the old configuration:</p>
+<pre>llmvega import old-config.yaml -o models.yaml</pre>
+<p>It prints what it could not convert and what to do instead, or <code>everything was converted</code>. What it carries over:</p>
+<ul>
+<li>Each <code>model_list</code> entry becomes a deployment in the model group its <code>model_name</code> names, with the provider taken from the front of its <code>model</code>, as in <code>openai/gpt-4o</code>. Keys, addresses, API versions, regions, <code>rpm</code> and <code>tpm</code>, weights, tags, headers, timeouts and cloud credentials are kept.</li>
+<li><code>router_settings</code> becomes <code>routing</code>: the strategy, retries, timeouts, cooldowns, fallbacks and tag filtering.</li>
+<li>Values written <code>os.environ/NAME</code> become <code>${env:NAME}</code>. Environment variables themselves are not copied, since they may be secrets; their names are listed for you to set.</li>
+<li>Logging callbacks and caching are listed for you to set by hand, as <code>exports</code> and <code>cache</code>.</li>
+</ul>
+<p>Copy the model groups and routing into your <code>llmvega.yaml</code>, and check it without starting anything:</p>
+<pre>llmvega check</pre>
+
+<h2>2. Point applications at it</h2>
+<p>LLMVega speaks the OpenAI API, Anthropic's Messages API and the Gemini API. An application changes its base URL and its key, nothing else. Model names stay the same, because the model groups kept their names.</p>
+
+<h2>3. Keys, without a flag day</h2>
+<p>Keys cannot be copied across. LLMVega stores only a peppered hash of each key, so it never holds a usable secret, and it accepts keys only in its own format. Each application gets a new key, with the models, budget and limits it needs:</p>
+<pre>llmvega keys create --name my-app</pre>
+<p>Moving every application on the same day is rarely possible. So the repository includes <a href="https://github.com/llmvega/llmvega/blob/main/examples/key_bridge.py"><code>examples/key_bridge.py</code></a>, an authentication plugin that lets each old key act as the new key that replaces it, with that key's models, budget and limits. Its map holds only the SHA-256 digest of each old key, not the key itself, so the map is not a secret worth stealing. When the last application has moved, remove the plugin.</p>
+
+<h2>What stays behind</h2>
+<p>What the old gateway kept in its database does not move: teams, users, budgets and the history of spend. Make teams and budgets again in LLMVega, from the dashboard or the command line, and keep the old gateway's history where it is for reporting.</p>
+
+<h2>Run both for a while</h2>
+<p>Nothing stops you running the two side by side. Move one application, watch its requests and costs in LLMVega's dashboard, and move the next. <code>scripts/guide-test.sh</code> in the repository runs every command on the migration page, so you can try the whole path on a test machine first.</p>
+<p class="next">Next: <a href="/blog/introducing-llmvega.html">Introducing LLMVega 0.1.0</a></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="grow">LLMVega · Apache-2.0</span>
+    <a href="/blog/">Blog</a>
+    <a href="https://docs.llmvega.com">Docs</a>
+    <a href="https://github.com/llmvega/llmvega">GitHub</a>
+    <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
+  </div>
+</footer>
+</body>
+</html>

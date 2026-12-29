@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing LLMVega 0.1.0 · LLMVega blog</title>
+<meta name="description" content="LLMVega is an LLM gateway you run on your own servers: one API in front of 80+ model providers, with the keys, budgets, routing and logs a team needs. Today is its first release.">
+<link rel="canonical" href="https://llmvega.com/blog/introducing-llmvega.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:title" content="Introducing LLMVega 0.1.0 · LLMVega blog">
+<meta property="og:description" content="LLMVega is an LLM gateway you run on your own servers: one API in front of 80+ model providers, with the keys, budgets, routing and logs a team needs. Today is its first release.">
+<meta property="og:url" content="https://llmvega.com/blog/introducing-llmvega.html">
+<meta property="og:type" content="article">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
+    <nav aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="https://docs.llmvega.com">Docs</a>
+      <a class="on" href="/blog/">Blog</a>
+      <a class="gh" href="https://github.com/llmvega/llmvega">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="post">
+<p class="meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-29">29 December 2026</time></p>
+<h1>Introducing LLMVega 0.1.0</h1>
+<p class="dek">LLMVega is an LLM gateway you run on your own servers: one API in front of 80+ model providers, with the keys, budgets, routing and logs a team needs. Today is its first release.</p>
+<p>Most teams that use large language models end up with the same problem. One application calls OpenAI, another calls Anthropic, a third uses a model on AWS Bedrock, and each has its own key, its own retry logic and its own idea of what a request cost. Nobody can say what the whole company spent last week, or switch a model without changing code.</p>
+<p>A gateway fixes that by putting one address in front of every provider. LLMVega is that gateway, and 0.1.0 is its first public release.</p>
+
+<h2>What it is</h2>
+<p>LLMVega is a single Rust binary, <code>llmvega</code>, backed by PostgreSQL. Applications send it requests in the OpenAI API's format, Anthropic's Messages API or Google's Gemini API, so the official SDKs work unchanged: you change the base URL and the key, nothing else.</p>
+<pre>from openai import OpenAI
+
+client = OpenAI(base_url="https://llm.example.com/v1", api_key="sk-team-…")
+reply = client.chat.completions.create(
+    model="claude-sonnet",
+    messages=[{"role": "user", "content": "Hello"}],
+)</pre>
+<p>Behind that address the gateway decides which provider answers, retries or falls back when one fails, counts what the call cost, and checks it against the caller's budget and rate limits. The same happens for every provider, whichever API the caller speaks.</p>
+
+<h2>What is in 0.1.0</h2>
+<ul>
+<li><b>APIs.</b> Chat completions, the Responses API, embeddings, images, audio, files, batches, rerank, moderation, the Realtime API and an MCP gateway whose tool calls are priced, rate-limited and guarded like model calls.</li>
+<li><b>Providers.</b> Native adapters for OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Gemini and Vertex AI, Cohere, Ollama and the enterprise clouds, plus about 55 OpenAI-compatible providers defined as data, and providers of your own: more than 80 in all.</li>
+<li><b>Routing.</b> Load balancing by weight, latency, usage, load or price; retries, cooldowns and circuit breakers; fallbacks on errors, long prompts or content policy; aliases; and routing changes that apply on every instance without a restart.</li>
+<li><b>Access.</b> Virtual keys stored only as hashes, with model lists, expiry and rotation; organizations, teams, projects and custom roles; sign-in with passwords or OpenID Connect; an audit log; tenant isolation enforced in the database with row-level security.</li>
+<li><b>Spend.</b> The cost of every request from a reviewed price catalog, budgets and rate limits that hold across instances, usage reports, and FOCUS cost exports.</li>
+<li><b>Operations.</b> Guardrails, an encrypted response cache, request logs to OpenTelemetry, S3, Datadog, Langfuse and others, Prometheus metrics, and alerts to email, Slack, Teams or Discord.</li>
+<li><b>Tools.</b> An admin dashboard, a Python SDK (<code>pip install llmvega</code>) that can also route in your own process, and a command line with a command for every management operation.</li>
+</ul>
+
+<h2>Why Rust, and why one binary</h2>
+<p>A gateway sits in the path of every model call, so it should add as little as possible: little delay, little memory, little to operate. On a laptop benchmark LLMVega adds 0.09 ms to a call at the median and serves about 25,000 requests a second from one process, using 13 to 36 MB of memory. <a href="/blog/gateway-overhead.html">How we measured that</a>, and what those numbers do not tell you, has its own post.</p>
+<p>One binary also means one thing to deploy. It serves the gateway, applies database migrations, checks a configuration without changing anything, and doubles as the command line. Add Redis when you run more than one instance, so that budgets, rate limits and routing state are shared.</p>
+
+<h2>What has been tested, and what has not</h2>
+<p>A gateway sees every prompt and holds every key, so we would rather be exact about this than impressive:</p>
+<ul>
+<li>The OpenAI, Anthropic and Google SDKs run against the real binary in CI, alongside the Rust tests with PostgreSQL and Redis and browser tests of the dashboard.</li>
+<li>OpenAI and Anthropic have been verified against their live APIs. Every other provider is tested against recorded and mocked responses. The <a href="https://github.com/llmvega/llmvega/blob/main/docs/provider-verification.md">provider verification page</a> says which is which.</li>
+<li><a href="https://github.com/llmvega/llmvega/blob/main/FEATURES.md">FEATURES.md</a> lists what is built, area by area, and what is not built yet.</li>
+</ul>
+<p>If you run LLMVega against a provider we have only tested with recordings, we would like to hear how it went, good or bad.</p>
+
+<h2>Getting it</h2>
+<pre>docker pull ghcr.io/llmvega/llmvega:0.1.0
+helm install llmvega oci://ghcr.io/llmvega/llmvega/charts/llmvega --version 0.1.0
+pip install llmvega==0.1.0</pre>
+<p>Linux binaries for x86_64 and arm64 are on the <a href="https://github.com/llmvega/llmvega/releases/tag/v0.1.0">release page</a>. Images, the chart and the checksums are signed; <a href="/blog/verifying-a-release.html">checking a release</a> shows how to confirm that before you run it. The <a href="https://docs.llmvega.com/getting-started.html">getting-started guide</a> goes from download to the first routed call.</p>
+<p>LLMVega is Apache-2.0. Issues and pull requests are welcome on <a href="https://github.com/llmvega/llmvega">GitHub</a>; security reports go through GitHub's private vulnerability reporting.</p>
+<p class="next">Next: <a href="/blog/gateway-overhead.html">What a gateway costs you: measuring 0.09 ms</a></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="grow">LLMVega · Apache-2.0</span>
+    <a href="/blog/">Blog</a>
+    <a href="https://docs.llmvega.com">Docs</a>
+    <a href="https://github.com/llmvega/llmvega">GitHub</a>
+    <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
+  </div>
+</footer>
+</body>
+</html>

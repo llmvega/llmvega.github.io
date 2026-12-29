@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>LLMVega blog</title>
+  <link href="https://llmvega.com/blog/"/>
+  <link rel="self" href="https://llmvega.com/blog/feed.xml"/>
+  <id>https://llmvega.com/blog/</id>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>LLMVega</name></author>
+  <entry><title>Introducing LLMVega 0.1.0</title><link href="https://llmvega.com/blog/introducing-llmvega.html"/><id>https://llmvega.com/blog/introducing-llmvega.html</id><updated>2026-12-29T00:00:00Z</updated><summary>LLMVega is an LLM gateway you run on your own servers: one API in front of 80+ model providers, with the keys, budgets, routing and logs a team needs. Today is its first release.</summary></entry>
+  <entry><title>What a gateway costs you: measuring 0.09 ms</title><link href="https://llmvega.com/blog/gateway-overhead.html"/><id>https://llmvega.com/blog/gateway-overhead.html</id><updated>2026-12-29T00:00:00Z</updated><summary>Putting a gateway in front of your models adds a hop to every call. Here is how we measured what LLMVega adds, the numbers, and the limits of a laptop benchmark.</summary></entry>
+  <entry><title>Checking an LLMVega release before you run it</title><link href="https://llmvega.com/blog/verifying-a-release.html"/><id>https://llmvega.com/blog/verifying-a-release.html</id><updated>2026-12-29T00:00:00Z</updated><summary>Every image, chart and binary in an LLMVega release is signed in CI with Sigstore. Here is how to verify each one in a few commands.</summary></entry>
+  <entry><title>Moving to LLMVega from another gateway</title><link href="https://llmvega.com/blog/moving-from-another-gateway.html"/><id>https://llmvega.com/blog/moving-from-another-gateway.html</id><updated>2026-12-29T00:00:00Z</updated><summary>Already running a gateway with the common model_list configuration? One command converts the configuration, applications keep their SDKs, and old keys can keep working while you switch.</summary></entry>
+</feed>
