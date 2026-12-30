@@ -263,3 +263,9 @@ write("blog/feed.xml", f"""<?xml version="1.0" encoding="utf-8"?>
 </feed>
 """)
 print("wrote", len(POSTS), "posts")
+
+# The sitemap for llmvega.com: the landing page, the blog and its posts.
+pages = ["https://llmvega.com/", "https://llmvega.com/blog/"] + [f"https://llmvega.com/blog/{s}.html" for s, *_ in POSTS]
+urls = "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages)
+write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://llmvega.com/sitemap.xml\n")
