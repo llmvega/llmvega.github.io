@@ -43,6 +43,7 @@ FOOT = """</main>
     <a href="https://docs.llmvega.com">Docs</a>
     <a href="https://github.com/llmvega/llmvega">GitHub</a>
     <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
+    <a href="https://pypi.org/project/llmvega/">PyPI</a>
   </div>
 </footer>
 </body>
