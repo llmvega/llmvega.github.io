@@ -28,6 +28,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="LLMVega blog" href="/blog/feed.xml">
 {extra}
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -52,6 +53,8 @@ FOOT = """</main>
     <a href="https://docs.llmvega.com">Docs</a>
     <a href="https://github.com/llmvega/llmvega">GitHub</a>
     <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" onclick="return lvCookieSettings()">Cookie settings</a>
     <a href="https://pypi.org/project/llmvega/">PyPI</a>
   </div>
 </footer>
@@ -283,7 +286,7 @@ write("blog/feed.xml", f"""<?xml version="1.0" encoding="utf-8"?>
 print("wrote", len(POSTS), "posts")
 
 # The sitemap for llmvega.com: the landing page, the blog and its posts.
-pages = ["https://llmvega.com/", "https://llmvega.com/blog/"] + [f"https://llmvega.com/blog/{s}.html" for s, *_ in POSTS]
+pages = ["https://llmvega.com/", "https://llmvega.com/blog/", "https://llmvega.com/privacy.html"] + [f"https://llmvega.com/blog/{s}.html" for s, *_ in POSTS]
 urls = "".join(f"  <url><loc>{u}</loc><lastmod>{ISO}</lastmod></url>\n" for u in pages)
 write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://llmvega.com/sitemap.xml\n")
