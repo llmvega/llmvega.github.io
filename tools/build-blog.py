@@ -1,5 +1,5 @@
 """Builds the llmvega.com blog pages from the article bodies below. Usage: python3 build.py <site dir>"""
-import html, pathlib, sys
+import html, json, pathlib, sys
 
 SITE = pathlib.Path(sys.argv[1])
 DATE = "29 December 2026"
@@ -19,6 +19,15 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://llmvega.com/blog/{path}">
 <meta property="og:type" content="{ogtype}">
+<meta property="og:site_name" content="LLMVega">
+<meta property="og:image" content="https://llmvega.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b4cca">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="LLMVega blog" href="/blog/feed.xml">
+{extra}
 </head>
 <body>
 <header class="top">
@@ -223,7 +232,15 @@ def write(path, text):
 
 for i, (slug, title, dek, body) in enumerate(POSTS):
     nxt = POSTS[(i + 1) % len(POSTS)]
-    page = HEAD.format(title=html.escape(title) + " · LLMVega blog", desc=html.escape(dek), path=f"{slug}.html", ogtype="article")
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": dek,
+          "datePublished": ISO, "dateModified": ISO, "image": "https://llmvega.com/og.png",
+          "url": f"https://llmvega.com/blog/{slug}.html", "mainEntityOfPage": f"https://llmvega.com/blog/{slug}.html",
+          "author": {"@type": "Organization", "name": "LLMVega", "url": "https://llmvega.com/"},
+          "publisher": {"@type": "Organization", "name": "LLMVega", "url": "https://llmvega.com/",
+                        "logo": {"@type": "ImageObject", "url": "https://llmvega.com/apple-touch-icon.png"}}}
+    extra = (f'<meta property="article:published_time" content="{ISO}">\n'
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>')
+    page = HEAD.format(title=html.escape(title) + " · LLMVega blog", desc=html.escape(dek), path=f"{slug}.html", ogtype="article", extra=extra)
     page += f"""<article class="post">
 <p class="meta"><a href="/blog/">Blog</a> · <time datetime="{ISO}">{DATE}</time></p>
 <h1>{html.escape(title)}</h1>
@@ -238,7 +255,7 @@ items = "\n".join(
     f"""<li><p class="meta"><time datetime="{ISO}">{DATE}</time></p>
 <h2><a href="/blog/{s}.html">{html.escape(t)}</a></h2>
 <p>{html.escape(d)}</p></li>""" for s, t, d, _ in POSTS)
-index = HEAD.format(title="LLMVega blog", desc="News, guides and measurements from the LLMVega project.", path="", ogtype="website")
+index = HEAD.format(title="LLMVega blog", desc="News, guides and measurements from the LLMVega project.", path="", ogtype="website", extra="")
 index += f"""<div class="index">
 <h1>Blog</h1>
 <p class="dek">News, guides and measurements from the LLMVega project.</p>
@@ -267,6 +284,6 @@ print("wrote", len(POSTS), "posts")
 
 # The sitemap for llmvega.com: the landing page, the blog and its posts.
 pages = ["https://llmvega.com/", "https://llmvega.com/blog/"] + [f"https://llmvega.com/blog/{s}.html" for s, *_ in POSTS]
-urls = "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages)
+urls = "".join(f"  <url><loc>{u}</loc><lastmod>{ISO}</lastmod></url>\n" for u in pages)
 write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://llmvega.com/sitemap.xml\n")
