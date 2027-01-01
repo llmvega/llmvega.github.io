@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LLMVega"><defs>
+ <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f3fbf"/><stop offset="1" stop-color="#121a5e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#ffab2e"/></linearGradient>
+ <linearGradient id="streak" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs><rect width="512" height="512" rx="112" fill="url(#tile)"/><path d="M150 293.0 L50 300 L150 307.0 Z" fill="url(#streak)"/><path d="M168 338.0 L48 346 L168 354.0 Z" fill="url(#streak)"/><path d="M142 150 L236 380 L352 178" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path d="M372.0,88.0 L384.9,124.2 L423.4,125.3 L392.9,148.8 L403.7,185.7 L372.0,164.0 L340.3,185.7 L351.1,148.8 L320.6,125.3 L359.1,124.2 Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="10" stroke-linejoin="round"/></svg>
