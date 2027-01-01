@@ -3,24 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLMVega · The open-source LLM gateway you run yourself</title>
-<meta name="description" content="One OpenAI-compatible API in front of 80+ model providers, with routing and fallbacks, virtual keys, budgets, guardrails, logs and a dashboard. A single Rust binary, Apache-2.0.">
+<title>LLMVega · Software for teams that use AI</title>
+<meta name="description" content="LLMVega makes software for teams that use AI: LLMVega Gateway, an open-source LLM gateway you run yourself, and AI Rules &amp; Proof, which turns your AI use into rules and proof your insurer can read.">
 <link rel="canonical" href="https://llmvega.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="LLMVega · The open-source LLM gateway you run yourself">
-<meta property="og:description" content="One OpenAI-compatible API in front of 80+ model providers. Routing, keys, budgets, guardrails and a dashboard, in one Rust binary.">
+<meta property="og:title" content="LLMVega · Software for teams that use AI">
+<meta property="og:description" content="LLMVega makes software for teams that use AI: LLMVega Gateway, an open-source LLM gateway you run yourself, and AI Rules &amp; Proof, which turns your AI use into rules and proof your insurer can read.">
 <meta property="og:url" content="https://llmvega.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LLMVega">
-<meta property="og:image" content="https://llmvega.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LLMVega: one API for every model. Run it yourself.">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#3b4cca">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" type="application/atom+xml" title="LLMVega blog" href="/blog/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://llmvega.com/#org","name":"LLMVega","url":"https://llmvega.com/","logo":"https://llmvega.com/apple-touch-icon.png","sameAs":["https://github.com/llmvega","https://pypi.org/project/llmvega/"],"parentOrganization":{"@id":"https://llmvega.com/#ss360"}},{"@type":"Corporation","@id":"https://llmvega.com/#ss360","name":"SS360 INC.","legalName":"SS360 INC.","url":"https://llmvega.com/","telephone":"+1-647-894-6439","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"areaServed":"CA","brand":[{"@id":"https://llmvega.com/#org"}]},{"@type":"WebSite","@id":"https://llmvega.com/#site","name":"LLMVega","url":"https://llmvega.com/","publisher":{"@id":"https://llmvega.com/#org"}},{"@type":"SoftwareApplication","name":"LLMVega","description":"An open-source LLM gateway you run yourself: one OpenAI-compatible API in front of 80+ model providers, with routing and fallbacks, virtual keys, budgets, guardrails, logs and a dashboard.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","softwareVersion":"0.1.0","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://llmvega.com/","downloadUrl":"https://github.com/llmvega/llmvega/releases/latest","codeRepository":"https://github.com/llmvega/llmvega","author":{"@id":"https://llmvega.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://llmvega.com/#org","name":"LLMVega","url":"https://llmvega.com/","logo":"https://llmvega.com/apple-touch-icon.png","sameAs":["https://github.com/llmvega"],"parentOrganization":{"@id":"https://llmvega.com/#ss360"}},{"@type":"Corporation","@id":"https://llmvega.com/#ss360","name":"SS360 INC.","legalName":"SS360 INC.","url":"https://llmvega.com/","telephone":"+1-647-894-6439","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"areaServed":"CA","brand":[{"@id":"https://llmvega.com/#org"}]},{"@type":"WebSite","@id":"https://llmvega.com/#site","name":"LLMVega","url":"https://llmvega.com/","publisher":{"@id":"https://llmvega.com/#org"}}]}</script>
 <style>
 :root {
   color-scheme: light dark;
@@ -127,6 +122,15 @@ footer .grow { margin-right: auto; }
   .hero { padding: 56px 0 48px; }
   section { padding: 60px 0; }
 }
+
+.products { padding: 24px 0 88px; }
+.products .grid { grid-template-columns: repeat(2, 1fr); }
+.product { display: flex; flex-direction: column; gap: 14px; padding: 30px; }
+.product h2 { margin: 0; font-size: 26px; }
+.product p { font-size: 16.5px; }
+.product .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: auto; padding-top: 6px; font-size: 15.5px; }
+.product .tag { color: var(--soft); font-size: 14px; }
+@media (max-width: 900px) { .products .grid { grid-template-columns: 1fr; } }
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -136,186 +140,55 @@ footer .grow { margin-right: auto; }
   <div class="wrap">
     <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
     <nav aria-label="Site">
-      <a href="#features">Features</a>
-      <a href="#deploy">Deploy</a>
-      <a href="https://docs.llmvega.com">Docs</a>
-      <a href="/blog/">Blog</a>
-      <a class="gh" href="https://github.com/llmvega/llmvega">GitHub</a>
+      <a href="https://gateway.llmvega.com">Gateway</a>
+      <a href="https://aipolicy.llmvega.com">AI Rules &amp; Proof</a>
+      <a class="gh" href="https://github.com/llmvega">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="pill"><b>v0.1.0</b> · open source, Apache-2.0</span>
-      <h1>One API for every model. Run it yourself.</h1>
-      <p class="lead">LLMVega is an LLM gateway: one OpenAI-compatible endpoint in front of 80+ model providers, with routing and fallbacks, keys for every team, budgets that hold, guardrails and a dashboard. One Rust binary, on your own servers.</p>
-      <div class="cta">
-        <a class="btn main" href="https://docs.llmvega.com/getting-started.html">Get started</a>
-        <a class="btn alt" href="https://github.com/llmvega/llmvega">View on GitHub</a>
-      </div>
-    </div>
-    <div class="term" aria-label="Calling LLMVega with the OpenAI SDK">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<pre><span class="k">from</span> openai <span class="k">import</span> OpenAI
-
-client = OpenAI(
-    <span class="c"># your LLMVega, and a key it issued</span>
-    <span class="hl">base_url=<span class="s">"https://llm.example.com/v1"</span></span>,
-    api_key=<span class="s">"sk-team-…"</span>,
-)
-
-<span class="c"># Same code for every provider: the gateway routes,</span>
-<span class="c"># falls back, meters the cost and applies the budget.</span>
-reply = client.chat.completions.<span class="f">create</span>(
-    model=<span class="s">"claude-sonnet"</span>,
-    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello"</span>}],
-)</pre>
-    </div>
+<section class="hero" style="padding-bottom:40px">
+  <div class="wrap" style="display:block">
+    <h1>Software for teams that use AI</h1>
+    <p class="lead">Run the models you use through one gateway you control, and show what your AI does with rules and proof others can read.</p>
   </div>
 </section>
 
-<div class="numbers">
-  <div class="wrap">
-    <div class="num"><b>0.09 ms</b><span>added to a call, at the median</span></div>
-    <div class="num"><b>~25,000</b><span>requests a second from one process</span></div>
-    <div class="num"><b>13–36 MB</b><span>of memory while serving</span></div>
-    <div class="num"><b>80+</b><span>model providers</span></div>
-  </div>
-  <div class="wrap fine">Measured on an 8-core Apple M1 laptop against a mock provider, with 64 calls at once. <code>scripts/bench-overhead.sh</code> in the repository runs the same test.</div>
-</div>
-
-<section id="features">
-  <div class="wrap">
-    <h2>Everything between your apps and the models</h2>
-    <p class="sub">Applications keep the SDK they already use and change one address. Everything else happens in the gateway, the same way for every provider.</p>
-    <div class="grid">
-      <div class="card"><h3>Routing and fallbacks</h3><p>Spread load by weight, latency, usage or price. Retries, cooldowns and circuit breakers; fall back to another model on errors, long prompts or content policy.</p></div>
-      <div class="card"><h3>Keys for every team</h3><p>Virtual keys, stored only as hashes, with model lists, expiry and rotation. Organizations, teams, projects and custom roles; sign-in with OpenID Connect.</p></div>
-      <div class="card"><h3>Spend that adds up</h3><p>Cost of every request from a reviewed price list, counted once across instances. Budgets and rate limits for keys, people, teams and providers.</p></div>
-      <div class="card"><h3>Guardrails</h3><p>Catch secrets, personal data, blocked words and tools on the way in and out, or call your own checks over a webhook. MCP tool calls included.</p></div>
-      <div class="card"><h3>Logs, metrics and alerts</h3><p>Request logs to OpenTelemetry, S3, Datadog, Langfuse and more; Prometheus metrics; alerts to email, Slack, Teams or Discord. An encrypted response cache.</p></div>
-      <div class="card"><h3>A dashboard and an SDK</h3><p>An admin dashboard for keys, budgets, models and logs; a Python SDK that also routes in-process; a command line for every admin operation.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap split">
-    <div>
-      <h2>Your SDK, any provider</h2>
-      <p class="sub" style="margin-bottom:24px">LLMVega speaks the OpenAI API, Anthropic's Messages API and the Gemini API, so the official SDKs work unchanged, in front of any provider. Chat, the Responses API, embeddings, images, audio, batches, files, rerank, Realtime and an MCP gateway.</p>
-      <a href="https://docs.llmvega.com/providers.html">See every provider →</a>
-    </div>
-    <ul class="providers" aria-label="Some of the providers">
-      <li>OpenAI</li><li>Anthropic</li><li>Azure OpenAI</li><li>AWS Bedrock</li><li>Google Gemini</li><li>Vertex AI</li>
-      <li>Mistral</li><li>Cohere</li><li>Groq</li><li>DeepSeek</li><li>xAI</li><li>Together AI</li><li>Fireworks</li>
-      <li>Ollama</li><li>vLLM</li><li>Databricks</li><li>Snowflake</li><li>IBM watsonx</li><li>SageMaker</li>
-      <li>ElevenLabs</li><li>Deepgram</li><li>Stability AI</li><li class="more">and 60 more</li>
-    </ul>
-  </div>
-</section>
-
-<section id="deploy" style="padding-top:0">
-  <div class="wrap">
-    <h2>Deploy it your way</h2>
-    <p class="sub">One binary with PostgreSQL; add Redis to run several instances. Signed images, a Helm chart and Terraform modules come with each release.</p>
-    <div class="tabs">
-      <div role="tablist" aria-label="Ways to install">
-        <button role="tab" id="t-docker" aria-controls="p-docker" aria-selected="true">Docker</button>
-        <button role="tab" id="t-helm" aria-controls="p-helm" aria-selected="false" tabindex="-1">Kubernetes</button>
-        <button role="tab" id="t-bin" aria-controls="p-bin" aria-selected="false" tabindex="-1">Binary</button>
-        <button role="tab" id="t-py" aria-controls="p-py" aria-selected="false" tabindex="-1">Python SDK</button>
+<section class="products" aria-label="Products">
+  <div class="wrap grid">
+    <article class="card product">
+      <span class="tag">Open source · Apache-2.0</span>
+      <h2><a href="https://gateway.llmvega.com">LLMVega Gateway</a></h2>
+      <p>An LLM gateway you run yourself: one OpenAI-compatible endpoint in front of 80+ model providers, with routing and fallbacks, keys for every team, budgets, guardrails, logs and a dashboard. One Rust binary, on your own servers.</p>
+      <div class="links">
+        <a href="https://gateway.llmvega.com">Website</a>
+        <a href="https://docs.gateway.llmvega.com">Docs</a>
+        <a href="https://gateway.llmvega.com/blog/">Blog</a>
+        <a href="https://github.com/llmvega/llmvega-gateway">GitHub</a>
       </div>
-      <div role="tabpanel" id="p-docker" aria-labelledby="t-docker">
-<pre><span class="c"># the gateway, the dashboard, PostgreSQL and Redis together</span>
-cd deploy/compose
-cp prod.env.example prod.env     <span class="c"># then fill it in</span>
-docker compose -f docker-compose.prod.yml --env-file prod.env up -d</pre>
-        <p>Or just the image: <code>docker pull ghcr.io/llmvega/llmvega:0.1.0</code>. The Compose files are in <a href="https://github.com/llmvega/llmvega/tree/main/deploy/compose">deploy/compose</a>.</p>
+    </article>
+    <article class="card product">
+      <span class="tag">Online · Free to start</span>
+      <h2><a href="https://aipolicy.llmvega.com">AI Rules &amp; Proof</a></h2>
+      <p>Check your AI risk, get your AI rules, and proof your insurer can read.</p>
+      <div class="links">
+        <a href="https://aipolicy.llmvega.com">Open AI Rules &amp; Proof</a>
       </div>
-      <div role="tabpanel" id="p-helm" aria-labelledby="t-helm" hidden>
-<pre>helm install llmvega oci://ghcr.io/llmvega/llmvega/charts/llmvega \
-  --version 0.1.0 --set secret.existingSecret=llmvega-keys</pre>
-        <p>Terraform modules for AWS and Google Cloud are in <a href="https://github.com/llmvega/llmvega/tree/main/deploy/terraform">deploy/terraform</a>.</p>
-      </div>
-      <div role="tabpanel" id="p-bin" aria-labelledby="t-bin" hidden>
-<pre><span class="c"># Linux, x86_64 and arm64, from the release page</span>
-llmvega setup init      <span class="c"># writes secrets and a starter llmvega.yaml</span>
-llmvega migrate
-llmvega serve</pre>
-        <p>Downloads, checksums and their signature are on the <a href="https://github.com/llmvega/llmvega/releases/latest">latest release</a>.</p>
-      </div>
-      <div role="tabpanel" id="p-py" aria-labelledby="t-py" hidden>
-<pre>pip install llmvega</pre>
-        <p>A typed client for the gateway and its management API, and a router that runs in your own process. Python 3.9 and later. <a href="https://pypi.org/project/llmvega/">llmvega on PyPI</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="honest">
-  <div class="wrap split">
-    <div>
-      <h2>Built to be trusted</h2>
-      <p class="sub" style="margin-bottom:0">A gateway sees every prompt and holds every key. So the code is open, the releases are signed, and the limits of what has been tested are written down.</p>
-    </div>
-    <ul class="list">
-      <li><b>Tested against the official SDKs</b><span>OpenAI's, Anthropic's and Google's SDKs run against the binary in CI, alongside the Rust tests with PostgreSQL and Redis and browser tests of the dashboard.</span></li>
-      <li><b>Signed releases</b><span>Images, chart and checksums are signed with Sigstore; every image carries its software bill of materials.</span></li>
-      <li><b>Your data stays yours</b><span>Self-hosted, with tenant isolation in the database itself, keys stored only as hashes and an encrypted cache.</span></li>
-      <li><b>Honest about providers</b><span>OpenAI and Anthropic are verified against their live APIs; the others are tested against recorded responses, and the docs say which is which.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="end">
-  <div class="wrap">
-    <h2>Put a gateway in front of your models today</h2>
-    <p class="sub" style="margin-inline:auto">From download to the first routed call in a few minutes.</p>
-    <div class="cta">
-      <a class="btn main" href="https://docs.llmvega.com/getting-started.html">Read the getting-started guide</a>
-      <a class="btn alt" href="https://github.com/llmvega/llmvega">Star it on GitHub</a>
-    </div>
+    </article>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="grow">LLMVega · Apache-2.0 · Made by SS360 INC., Toronto, Canada</span>
-    <a href="https://docs.llmvega.com">Docs</a>
-    <a href="/blog/">Blog</a>
-    <a href="https://github.com/llmvega/llmvega">GitHub</a>
-    <a href="https://github.com/llmvega/llmvega/releases">Releases</a>
-    <a href="https://pypi.org/project/llmvega/">PyPI</a>
-    <a href="https://github.com/llmvega/llmvega/security">Security</a>
+    <span class="grow">LLMVega · Made by SS360 INC., Toronto, Canada</span>
+    <a href="https://gateway.llmvega.com">Gateway</a>
+    <a href="https://aipolicy.llmvega.com">AI Rules &amp; Proof</a>
+    <a href="https://github.com/llmvega">GitHub</a>
     <a href="/privacy.html">Privacy</a>
     <a href="#" onclick="return lvCookieSettings()">Cookie settings</a>
   </div>
 </footer>
-
-<script>
-// Install tabs: click or arrow keys.
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const select = (tab) => {
-  for (const t of tabs) {
-    const on = t === tab;
-    t.setAttribute("aria-selected", String(on));
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-  }
-  tab.focus();
-};
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => select(t));
-  t.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
-    if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
-  });
-});
-</script>
 </body>
 </html>
