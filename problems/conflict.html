@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conflict · LLMVega Gateway errors</title>
+<meta name="description" content="The request clashes with what is already there.">
+<link rel="canonical" href="https://llmvega.com/problems/conflict">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<script src="/consent.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
+    <nav aria-label="Site">
+      <a href="https://gateway.llmvega.com">Gateway</a>
+      <a href="https://docs.gateway.llmvega.com">Docs</a>
+      <a class="gh" href="https://github.com/llmvega/llmvega-gateway">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="post">
+<p class="meta"><a href="/problems/">Management API errors</a> · Requests</p>
+<h1><code>conflict</code></h1>
+<p class="dek">The request clashes with what is already there.</p>
+<p><b>HTTP status:</b> 409</p>
+
+<h2>When you see it</h2>
+<p>A resource with that name already exists, the thing you are acting on is not in a state that allows it (an export that has not finished, a guardrail decision that was already made), or a feature it needs is not configured (alerts without a database or email).</p>
+
+<h2>What to do</h2>
+<p>Read <code>detail</code>: pick another name, wait for the resource to be ready, or configure what it asks for.</p>
+
+<h2>The response</h2>
+<pre>{
+  "type": "https://llmvega.com/problems/conflict",
+  "title": "…",
+  "status": …,
+  "code": "conflict",
+  "detail": "…"
+}</pre>
+<p>Errors from the management API (<code>/admin/v1</code>, sign-in and the dashboard) use this shape, <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details, with the content type <code>application/problem+json</code>. Match on <code>code</code>; <code>detail</code> is for people and may change. Errors from the model APIs (<code>/v1/…</code>) use each API's own shape and are listed in the <a href="https://docs.gateway.llmvega.com/reference/errors.html">error reference</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="grow">LLMVega Gateway · Apache-2.0</span>
+    <a href="/problems/">All error codes</a>
+    <a href="https://docs.gateway.llmvega.com/reference/errors.html">Model API errors</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" onclick="return lvCookieSettings()">Cookie settings</a>
+  </div>
+</footer>
+</body>
+</html>

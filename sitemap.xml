@@ -2,4 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://llmvega.com/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://llmvega.com/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/invalid_request</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/not_found</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/method_not_allowed</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/conflict</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/precondition_failed</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/too_large</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/idempotency_in_progress</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/idempotency_key_reused</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/error</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/unauthenticated</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/invalid_credentials</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/permission_denied</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/csrf_failed</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/too_many_attempts</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/password_login_disabled</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/invalid_token</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/invalid_invitation</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/no_email</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/no_database</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/sso_failed</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/no_account</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/provider_unavailable</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/authorization_pending</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/slow_down</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/expired_token</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/access_denied</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/database_unavailable</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/limits_unavailable</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/cache_unavailable</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/secret_manager_failed</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/bad_gateway</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/team_models_disabled</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://llmvega.com/problems/gateway_unreachable</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

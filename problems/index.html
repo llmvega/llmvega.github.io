@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management API errors · LLMVega Gateway</title>
+<meta name="description" content="Every code the LLMVega Gateway management API returns, what it means and what to do.">
+<link rel="canonical" href="https://llmvega.com/problems/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<script src="/consent.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">V</span>LLMVega</a>
+    <nav aria-label="Site">
+      <a href="https://gateway.llmvega.com">Gateway</a>
+      <a href="https://docs.gateway.llmvega.com">Docs</a>
+      <a class="gh" href="https://github.com/llmvega/llmvega-gateway">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="post">
+<h1>Management API errors</h1>
+<p class="dek">Every <code>code</code> the LLMVega Gateway management API returns in a problem-details body, what it means and what to do. Each error's <code>type</code> links to its page here.</p>
+<p>Errors from the model APIs (<code>/v1/chat/completions</code> and the rest) are in the <a href="https://docs.gateway.llmvega.com/reference/errors.html">error reference</a>.</p>
+<h2>Requests</h2>
+<ul>
+<li><a href="/problems/invalid_request"><code>invalid_request</code></a> · 400, 415 or 422<br><span>The request body or its parameters are not valid.</span></li>
+<li><a href="/problems/not_found"><code>not_found</code></a> · 404<br><span>The resource does not exist, or you cannot see it.</span></li>
+<li><a href="/problems/method_not_allowed"><code>method_not_allowed</code></a> · 405<br><span>That HTTP method, or that action, does not exist at this address.</span></li>
+<li><a href="/problems/conflict"><code>conflict</code></a> · 409<br><span>The request clashes with what is already there.</span></li>
+<li><a href="/problems/precondition_failed"><code>precondition_failed</code></a> · 412<br><span>The resource changed after you read it.</span></li>
+<li><a href="/problems/too_large"><code>too_large</code></a> · 413<br><span>The request body is too large.</span></li>
+<li><a href="/problems/idempotency_in_progress"><code>idempotency_in_progress</code></a> · 409<br><span>A request with the same <code>Idempotency-Key</code> is still running.</span></li>
+<li><a href="/problems/idempotency_key_reused"><code>idempotency_key_reused</code></a> · 422<br><span>This <code>Idempotency-Key</code> was already used for a different request.</span></li>
+<li><a href="/problems/error"><code>error</code></a> · 500<br><span>The request failed inside the gateway.</span></li>
+</ul>
+<h2>Signing in and access</h2>
+<ul>
+<li><a href="/problems/unauthenticated"><code>unauthenticated</code></a> · 401<br><span>The request has no valid credentials.</span></li>
+<li><a href="/problems/invalid_credentials"><code>invalid_credentials</code></a> · 401 or 403<br><span>The email and password do not match.</span></li>
+<li><a href="/problems/permission_denied"><code>permission_denied</code></a> · 403<br><span>You are signed in, but not allowed to do this.</span></li>
+<li><a href="/problems/csrf_failed"><code>csrf_failed</code></a> · 403<br><span>The <code>x-csrf-token</code> header is missing or wrong.</span></li>
+<li><a href="/problems/too_many_attempts"><code>too_many_attempts</code></a> · 429<br><span>Too many attempts; try again later.</span></li>
+<li><a href="/problems/password_login_disabled"><code>password_login_disabled</code></a> · 403<br><span>Passwords are turned off on this gateway.</span></li>
+<li><a href="/problems/invalid_token"><code>invalid_token</code></a> · 400<br><span>The link is invalid or has expired.</span></li>
+<li><a href="/problems/invalid_invitation"><code>invalid_invitation</code></a> · 404<br><span>The invitation is invalid, already used or expired.</span></li>
+<li><a href="/problems/no_email"><code>no_email</code></a> · 501<br><span>Email is not configured, so password resets by email cannot be sent.</span></li>
+<li><a href="/problems/no_database"><code>no_database</code></a> · 501<br><span>Sign-in needs a database, and this gateway has none.</span></li>
+<li><a href="/problems/sso_failed"><code>sso_failed</code></a> · 400<br><span>Single sign-on did not complete.</span></li>
+<li><a href="/problems/no_account"><code>no_account</code></a> · 403<br><span>Single sign-on worked, but there is no account for you here.</span></li>
+<li><a href="/problems/provider_unavailable"><code>provider_unavailable</code></a> · 503<br><span>The single sign-on provider cannot be reached.</span></li>
+</ul>
+<h2>Command-line sign-in</h2>
+<ul>
+<li><a href="/problems/authorization_pending"><code>authorization_pending</code></a> · 400<br><span>The sign-in has not been approved in the browser yet.</span></li>
+<li><a href="/problems/slow_down"><code>slow_down</code></a> · 400<br><span>The command line is polling too often.</span></li>
+<li><a href="/problems/expired_token"><code>expired_token</code></a> · 400<br><span>The sign-in expired, or was already collected.</span></li>
+<li><a href="/problems/access_denied"><code>access_denied</code></a> · 400<br><span>The sign-in was refused.</span></li>
+</ul>
+<h2>Features and their backends</h2>
+<ul>
+<li><a href="/problems/database_unavailable"><code>database_unavailable</code></a> · 503<br><span>The database is unavailable.</span></li>
+<li><a href="/problems/limits_unavailable"><code>limits_unavailable</code></a> · 503<br><span>Rate limits cannot be read here.</span></li>
+<li><a href="/problems/cache_unavailable"><code>cache_unavailable</code></a> · 503<br><span>The response cache's backend failed.</span></li>
+<li><a href="/problems/secret_manager_failed"><code>secret_manager_failed</code></a> · 502<br><span>A key's secret could not be stored in its secret manager, so nothing changed.</span></li>
+<li><a href="/problems/bad_gateway"><code>bad_gateway</code></a> · 502<br><span>A server the gateway talks to answered with an error.</span></li>
+<li><a href="/problems/team_models_disabled"><code>team_models_disabled</code></a> · 403<br><span>Teams are not allowed to add their own models on this gateway.</span></li>
+</ul>
+<h2>Dashboard</h2>
+<ul>
+<li><a href="/problems/gateway_unreachable"><code>gateway_unreachable</code></a> · 502<br><span>The dashboard cannot reach the gateway.</span></li>
+</ul>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="grow">LLMVega Gateway · Apache-2.0</span>
+    <a href="/problems/">All error codes</a>
+    <a href="https://docs.gateway.llmvega.com/reference/errors.html">Model API errors</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" onclick="return lvCookieSettings()">Cookie settings</a>
+  </div>
+</footer>
+</body>
+</html>
